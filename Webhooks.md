@@ -124,3 +124,7 @@ def webhook():
 - Respond with `200` quickly. BML may retry on timeout or non-2xx responses.
 - Always verify the signature first. Reject anything that fails.
 - The `signature` field is excluded from the verification calculation automatically by `verify_webhook_signature`.
+ 
+---
+ 
+[![← Transactions](https://img.shields.io/badge/←-Transactions-grey)](https://github.com/quillfires/bml-connect-python/wiki/Transactions) [![Shops →](https://img.shields.io/badge/Shops-→-blue)](https://github.com/quillfires/bml-connect-python/wiki/Shops)
