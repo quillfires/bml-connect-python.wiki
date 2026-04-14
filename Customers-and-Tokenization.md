@@ -123,3 +123,7 @@ Always confirm the result by querying the transaction or listening to `NOTIFY_TR
 | `default_token` | Whether this is the customer's default card |
 | `customer_id` | Owning customer ID |
 | `created` | ISO timestamp |
+ 
+---
+ 
+[![← Shops](https://img.shields.io/badge/←-Shops-grey)](https://github.com/quillfires/bml-connect-python/wiki/Shops) [![PCI Card Tokenization →](https://img.shields.io/badge/PCI%20Card%20Tokenization-→-blue)](https://github.com/quillfires/bml-connect-python/wiki/PCI-Card-Tokenization)
