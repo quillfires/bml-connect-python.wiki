@@ -15,7 +15,7 @@ Python SDK for the Bank of Maldives Connect API. Supports synchronous and asynch
 - [[Error Handling]]
 - [[Async Usage]]
 - [[Environments]]
-- [[Changelog]]
+- [Changelog](https://github.com/quillfires/bml-connect-python/blob/main/CHANGELOG.md)
 
 ## At a glance
 
