@@ -96,3 +96,7 @@ await client.aclose()
 ```
 
 For web frameworks, close on application shutdown. For short scripts, omitting close is fine.
+ 
+---
+ 
+[![← Quick Start](https://img.shields.io/badge/←-Quick%20Start-grey)](https://github.com/quillfires/bml-connect-python/wiki/Quick-Start) [![Environments →](https://img.shields.io/badge/Environments-→-blue)](https://github.com/quillfires/bml-connect-python/wiki/Environments)
