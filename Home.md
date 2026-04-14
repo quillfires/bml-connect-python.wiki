@@ -40,5 +40,8 @@ print(txn.url)  # redirect customer here
 - `aiohttp` (for async usage)
  
 ---
- 
+<div align="center">
+
 [![Installation →](https://img.shields.io/badge/Installation-→-blue)](https://github.com/quillfires/bml-connect-python/wiki/Installation)
+
+</div>
