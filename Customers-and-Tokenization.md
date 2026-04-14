@@ -125,5 +125,9 @@ Always confirm the result by querying the transaction or listening to `NOTIFY_TR
 | `created` | ISO timestamp |
  
 ---
+
+<div align="center">
  
 [![← Shops](https://img.shields.io/badge/←-Shops-grey)](https://github.com/quillfires/bml-connect-python/wiki/Shops) [![PCI Card Tokenization →](https://img.shields.io/badge/PCI%20Card%20Tokenization-→-blue)](https://github.com/quillfires/bml-connect-python/wiki/PCI-Card-Tokenization)
+
+</div>
