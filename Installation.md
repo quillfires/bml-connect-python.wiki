@@ -26,3 +26,7 @@ Both are installed automatically as dependencies.
 import bml_connect
 print(bml_connect.__version__)
 ```
+ 
+---
+ 
+**Previous:** [[Home]] | **Next:** [[Quick Start]]
