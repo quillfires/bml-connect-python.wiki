@@ -28,5 +28,8 @@ print(bml_connect.__version__)
 ```
  
 ---
+<div align="center">
  
 [![← Home](https://img.shields.io/badge/←-Home-grey)](https://github.com/quillfires/bml-connect-python/wiki/Home) [![Quick Start →](https://img.shields.io/badge/Quick%20Start-→-blue)](https://github.com/quillfires/bml-connect-python/wiki/Quick-Start)
+
+</div>
