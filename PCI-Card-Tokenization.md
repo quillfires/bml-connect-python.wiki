@@ -127,5 +127,9 @@ txn = client.customers.charge({
 See [[Customers and Tokenization]] for full charge options.
  
 ---
+
+<div align="center">
  
 [![← Customers and Tokenization](https://img.shields.io/badge/←-Customers%20and%20Tokenization-grey)](https://github.com/quillfires/bml-connect-python/wiki/Customers-and-Tokenization) [![Error Handling →](https://img.shields.io/badge/Error%20Handling-→-blue)](https://github.com/quillfires/bml-connect-python/wiki/Error-Handling)
+
+</div>
