@@ -41,4 +41,4 @@ print(txn.url)  # redirect customer here
  
 ---
  
-**Next:** [[Installation]]
+[![Installation →](https://img.shields.io/badge/Installation-→-blue)](https://github.com/quillfires/bml-connect-python/wiki/Installation)
