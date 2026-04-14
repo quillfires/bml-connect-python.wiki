@@ -38,3 +38,7 @@ print(txn.url)  # redirect customer here
 - Python 3.10+
 - `requests`
 - `aiohttp` (for async usage)
+ 
+---
+ 
+**Next:** [[Installation]]
