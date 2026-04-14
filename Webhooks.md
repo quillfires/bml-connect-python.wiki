@@ -18,34 +18,76 @@ client.webhooks.delete("https://yourstore.com/bml-webhook")
 
 ---
 
-## Verify a webhook signature
+## Verify a webhook signature (V2)
 
-Always verify the signature before processing a webhook payload.
+BML attaches three headers to every webhook POST:
+
+| Header | Description |
+|---|---|
+| `X-Signature-Nonce` | Unique identifier for the request |
+| `X-Signature-Timestamp` | Unix timestamp of the request |
+| `X-Signature` | SHA-256 hex digest of `"{nonce}{timestamp}{api_key}"` |
+
+Always verify these headers before processing the payload.
+
+### Using the convenience wrapper
 
 ```python
-from bml_connect import BMLConnect
-
-client = BMLConnect("sk_your_api_key", "your_app_id")
+from bml_connect import SignatureUtils
 
 # Flask example
 @app.route("/bml-webhook", methods=["POST"])
 def webhook():
-    payload = request.get_json()
-    signature = payload.get("signature", "")
-
-    if not client.verify_webhook_signature(payload, signature):
+    if not SignatureUtils.verify_webhook_headers(request.headers, API_KEY):
         abort(403)
 
+    payload = request.get_json()
     handle_event(payload)
     return "", 200
 ```
 
-The `verify_webhook_signature` method removes the `signature` field from the payload before computing the expected value and uses constant-time comparison to prevent timing attacks.
-
-You can also pass a JSON string directly:
+### Using the low-level method
 
 ```python
-is_valid = client.verify_webhook_signature(request.data.decode(), signature)
+from bml_connect import SignatureUtils
+
+@app.route("/bml-webhook", methods=["POST"])
+def webhook():
+    nonce     = request.headers.get("X-Signature-Nonce", "")
+    timestamp = request.headers.get("X-Signature-Timestamp", "")
+    signature = request.headers.get("X-Signature", "")
+
+    if not SignatureUtils.verify_webhook_signature(nonce, timestamp, signature, API_KEY):
+        abort(403)
+
+    payload = request.get_json()
+    handle_event(payload)
+    return "", 200
+```
+
+### FastAPI example
+
+```python
+from fastapi import FastAPI, Header, HTTPException, Request
+from bml_connect import SignatureUtils
+
+app = FastAPI()
+
+@app.post("/bml-webhook")
+async def webhook(
+    request: Request,
+    x_signature_nonce: str = Header(default=""),
+    x_signature_timestamp: str = Header(default=""),
+    x_signature: str = Header(default=""),
+):
+    if not SignatureUtils.verify_webhook_signature(
+        x_signature_nonce, x_signature_timestamp, x_signature, API_KEY
+    ):
+        raise HTTPException(status_code=403)
+
+    payload = await request.json()
+    handle_event(payload)
+    return {}
 ```
 
 ---
@@ -68,13 +110,10 @@ Key fields in the payload:
 | `localId` | Your internal reference |
 | `customerReference` | Customer-facing reference |
 | `provider` | Payment provider |
-| `signature` | Payload signature - verify this |
 
 ### NOTIFY_TOKENISATION_STATUS
 
 Sent after a card tokenisation attempt completes.
-
-Key fields:
 
 | Field | Description |
 |---|---|
@@ -85,21 +124,21 @@ Key fields:
 
 ---
 
-## Example handler
+## Full example handler
 
 ```python
+from bml_connect import SignatureUtils
+
 @app.route("/bml-webhook", methods=["POST"])
 def webhook():
-    payload = request.get_json()
-    signature = payload.get("signature", "")
-
-    if not client.verify_webhook_signature(payload, signature):
+    if not SignatureUtils.verify_webhook_headers(request.headers, API_KEY):
         return "Forbidden", 403
 
+    payload = request.get_json()
     event_type = payload.get("eventType")
 
     if event_type == "NOTIFY_TRANSACTION_CHANGE":
-        state = payload.get("state")
+        state    = payload.get("state")
         local_id = payload.get("localId")
 
         if state == "CONFIRMED":
@@ -108,7 +147,7 @@ def webhook():
             mark_order_failed(local_id)
 
     elif event_type == "NOTIFY_TOKENISATION_STATUS":
-        status = payload.get("tokenisationStatus")
+        status      = payload.get("tokenisationStatus")
         customer_id = payload.get("customerId")
 
         if status == "TOKENISATION_SUCCESS":
@@ -119,12 +158,30 @@ def webhook():
 
 ---
 
+## Legacy V1 signature (deprecated)
+
+Older webhook payloads included an `originalSignature` field in the JSON body. This is deprecated - BML no longer recommends relying on it. Use the header-based verification above for all new integrations.
+
+If you need to verify a legacy payload during migration:
+
+```python
+from bml_connect import SignatureUtils
+
+is_valid = SignatureUtils.verify_legacy_signature(
+    payload,
+    payload.get("originalSignature", ""),
+    API_KEY,
+)
+```
+
+---
+
 ## Notes
 
 - Respond with `200` quickly. BML may retry on timeout or non-2xx responses.
-- Always verify the signature first. Reject anything that fails.
-- The `signature` field is excluded from the verification calculation automatically by `verify_webhook_signature`.
- 
+- Always verify the headers first. Reject anything that fails.
+- Never rely solely on the webhook payload state - query `client.transactions.get(id)` for the authoritative state on critical flows.
+
 ---
 
 <div align="center">
