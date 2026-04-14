@@ -81,3 +81,7 @@ await client.aclose()
 ```
 
 For short scripts, you can omit this. For long-running services, close properly on shutdown.
+ 
+---
+ 
+[![← Authentication](https://img.shields.io/badge/←-Authentication-grey)](https://github.com/quillfires/bml-connect-python/wiki/Authentication) [![Transactions →](https://img.shields.io/badge/Transactions-→-blue)](https://github.com/quillfires/bml-connect-python/wiki/Transactions)
