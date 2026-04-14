@@ -155,5 +155,9 @@ client.shops.delete_custom_fee("shop-id", "fee-id")
 ```
  
 ---
+
+<div align="center">
  
 [![← Webhooks](https://img.shields.io/badge/←-Webhooks-grey)](https://github.com/quillfires/bml-connect-python/wiki/Webhooks) [![Customers and Tokenization →](https://img.shields.io/badge/Customers%20and%20Tokenization-→-blue)](https://github.com/quillfires/bml-connect-python/wiki/Customers-and-Tokenization)
+
+</div>
