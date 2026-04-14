@@ -72,5 +72,8 @@ def webhook():
 ```
  
 ---
+<div align="center">
  
 [![← Installation](https://img.shields.io/badge/←-Installation-grey)](https://github.com/quillfires/bml-connect-python/wiki/Installation) [![Authentication →](https://img.shields.io/badge/Authentication-→-blue)](https://github.com/quillfires/bml-connect-python/wiki/Authentication)
+
+</div>
