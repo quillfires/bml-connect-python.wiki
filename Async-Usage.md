@@ -144,4 +144,4 @@ async def checkout():
  
 ---
  
-[![← Error Handling](https://img.shields.io/badge/←-Error%20Handling-grey)](https://github.com/quillfires/bml-connect-python/wiki/Error-Handling) [![Changelog →](https://img.shields.io/badge/Changelog-→-blue)](https://github.com/quillfires/bml-connect-python/wiki/Changelog)
+[![← Error Handling](https://img.shields.io/badge/←-Error%20Handling-grey)](https://github.com/quillfires/bml-connect-python/wiki/Error-Handling) [![Changelog →](https://img.shields.io/badge/Changelog-→-blue)](https://github.com/quillfires/bml-connect-python/blob/main/CHANGELOG.md)
