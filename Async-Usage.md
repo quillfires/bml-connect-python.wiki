@@ -141,3 +141,7 @@ async def checkout():
     })
     return {"url": txn.url}
 ```
+ 
+---
+ 
+[![← Error Handling](https://img.shields.io/badge/←-Error%20Handling-grey)](https://github.com/quillfires/bml-connect-python/wiki/Error-Handling) [![Changelog →](https://img.shields.io/badge/Changelog-→-blue)](https://github.com/quillfires/bml-connect-python/wiki/Changelog)
